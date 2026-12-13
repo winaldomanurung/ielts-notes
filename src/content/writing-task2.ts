@@ -7,7 +7,7 @@
   Format slot di template: {{isi di sini}} akan tampil sebagai isian bergaris putus-putus.
 */
 
-window.WRITING_REFS = [
+export const WRITING_REFS = [
   {
     t: 'IDP IELTS · Essay samples for band 9',
     u: 'https://ielts.idp.com/nepal/about/news-and-articles/article-ielts-essay-band-9',
@@ -35,7 +35,7 @@ window.WRITING_REFS = [
   }
 ];
 
-window.WRITING_T2 = [
+export const WRITING_T2 = [
 
 /* ===================================================================== */
 {
