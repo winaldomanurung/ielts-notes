@@ -15,7 +15,7 @@ const SRC = [
 
 export default function Sumber() {
   return (
-    <div className="wrap section-solo stack-lg">
+    <div className="wrap section-solo stack-lg" data-skill="sumber">
       <PageHead kicker="Sumber" title="Rujukan" sub="Catatan di halaman ini adalah ringkasan dengan kata-kata sendiri. Untuk tulisan lengkap dan latihan resmi, buka sumber aslinya. Tautan mengarah ke beranda, jadi cari topiknya di situs masing-masing." />
       <div className="grid wide">
         {SRC.map((s) => (

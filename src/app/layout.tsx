@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
-import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
-import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/bricolage-grotesque/index.css';
+import '@fontsource-variable/plus-jakarta-sans/index.css';
 import './globals.css';
 import { SiteNav } from '@/components/Nav';
 
@@ -15,14 +15,14 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F3EFE6' },
-    { media: '(prefers-color-scheme: dark)', color: '#14130F' }
+    { media: '(prefers-color-scheme: light)', color: '#FFF7EE' },
+    { media: '(prefers-color-scheme: dark)', color: '#17141F' }
   ]
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="id" className={GeistMono.variable} data-skill="home">
       <body>
         <a href="#isi" className="skip">Lewati ke isi</a>
         <SiteNav />

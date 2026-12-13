@@ -1,18 +1,19 @@
 import Link from 'next/link';
 import { Tips } from '@/components/Slots';
+import { SECTIONS } from '@/lib/nav';
 
 const DAY = [
-  { k: 's1', name: 'Listening', meta: '30 mnt · 40 soal', flex: 30 },
-  { k: 's2', name: 'Reading', meta: '60 mnt · 40 soal', flex: 60 },
-  { k: 's3', name: 'Writing', meta: '60 mnt · 2 tugas', flex: 60 },
-  { k: 's4', name: 'Speaking', meta: '11–14 mnt · 3 bagian', flex: 14 }
+  { k: 'listening', name: 'Listening', meta: '30 mnt · 40 soal', flex: 30 },
+  { k: 'reading', name: 'Reading', meta: '60 mnt · 40 soal', flex: 60 },
+  { k: 'writing', name: 'Writing', meta: '60 mnt · 2 tugas', flex: 60 },
+  { k: 'speaking', name: 'Speaking', meta: '11–14 mnt · 3 bagian', flex: 14 }
 ];
 
 const SKILLS = [
-  { n: 1, name: 'Writing', href: '/writing', d: 'Task 1 (≥150 kata, ±20 mnt) dan Task 2 (≥250 kata, ±40 mnt). Task 2 bobotnya dua kali Task 1.' },
-  { n: 2, name: 'Speaking', href: '/speaking', d: 'Part 1 perkenalan, Part 2 kartu topik (1 mnt siap, 1–2 mnt bicara), Part 3 diskusi abstrak. Ada bank soal, mock test, grammar lisan, kosakata, dan kriteria per band.' },
-  { n: 3, name: 'Reading', href: '/reading', d: '3 teks, 40 soal, 60 menit tanpa waktu tambahan untuk memindahkan jawaban.' },
-  { n: 4, name: 'Listening', href: '/listening', d: '4 bagian, audio diputar sekali. Versi kertas memberi 10 menit untuk menyalin jawaban.' }
+  { n: 1, key: 'writing', name: 'Writing', href: '/writing', d: 'Task 1 (≥150 kata, ±20 mnt) dan Task 2 (≥250 kata, ±40 mnt). Task 2 bobotnya dua kali Task 1.' },
+  { n: 2, key: 'speaking', name: 'Speaking', href: '/speaking', d: 'Part 1 perkenalan, Part 2 kartu topik (1 mnt siap, 1–2 mnt bicara), Part 3 diskusi abstrak. Ada bank soal, mock test, grammar lisan, kosakata, dan kriteria per band.' },
+  { n: 3, key: 'reading', name: 'Reading', href: '/reading', d: '3 teks, 40 soal, 60 menit tanpa waktu tambahan untuk memindahkan jawaban.' },
+  { n: 4, key: 'listening', name: 'Listening', href: '/listening', d: '4 bagian, audio diputar sekali. Versi kertas memberi 10 menit untuk menyalin jawaban.' }
 ];
 
 const RULES = [
@@ -23,36 +24,53 @@ const RULES = [
   ['Jangan menghafal di Speaking', 'Jawaban hafalan terdengar datar dan bisa dikenali penguji. Hafalkan kerangka, bukan kalimat utuh.']
 ];
 
+const icon = (k: string) => SECTIONS.find((s) => s.key === k)?.icon;
+
 export default function Home() {
   return (
-    <>
+    <div data-skill="home">
       <header className="hero wrap">
-        <p className="kicker">Catatan pribadi · IELTS Academic</p>
-        <h1 className="hero-title">Catatan <span className="hl">IELTS</span></h1>
-        <p className="lede">Kerangka, template, dan contoh latihan yang ditulis ulang dari strategi sumber-sumber rujukan. Dibuka sebelum latihan atau sehari sebelum tes.</p>
+        <div className="hero-copy">
+          <p className="kicker">Catatan pribadi · IELTS Academic</p>
+          <h1 className="hero-title">Catatan <span className="hero-pop">IELTS</span></h1>
+          <p className="lede">Kerangka, template, dan contoh latihan yang ditulis ulang dari strategi sumber-sumber rujukan. Dibuka sebelum latihan atau sehari sebelum tes.</p>
+          <div className="btnrow">
+            <Link href="/speaking/mock" className="btn big">Coba mock Speaking</Link>
+            <Link href="/writing/task-2" className="btn big ghost">Buka Task 2</Link>
+          </div>
+        </div>
+        <div className="hero-art" aria-hidden>
+          <span className="sticker s-writing">✎ Writing</span>
+          <span className="sticker s-speaking">❝ Speaking</span>
+          <span className="sticker s-reading">◫ Reading</span>
+          <span className="sticker s-listening">♫ Listening</span>
+          <span className="band-badge"><small>band</small>0–9</span>
+        </div>
       </header>
 
-      <div className="wrap stack-xl">
+      <div className="wrap stack-xl home-body">
+        <section className="grid skills">
+          {SKILLS.map((s) => (
+            <Link key={s.n} href={s.href} className="tile" data-skill={s.key}>
+              <span className="tile-icon" aria-hidden>{icon(s.key)}</span>
+              <p className="label">Skill {s.n}</p>
+              <h3>{s.name}</h3>
+              <p className="tile-d">{s.d}</p>
+              <span className="more">Buka catatan {s.name} →</span>
+            </Link>
+          ))}
+        </section>
+
         <section className="stack">
           <h2 className="h-sec">Satu hari tes</h2>
           <p className="sub">Listening, Reading, dan Writing berurutan dalam satu sesi. Speaking dijadwalkan terpisah. Lebar blok di bawah mengikuti lama waktunya.</p>
           <div className="card">
             <div className="daybar" role="img" aria-label="Listening 30 menit, Reading 60 menit, Writing 60 menit, Speaking 11 sampai 14 menit">
-              {DAY.map((d) => <span key={d.k} className={'seg ' + d.k} style={{ flex: d.flex }} />)}
+              {DAY.map((d) => <span key={d.k} className="seg" data-skill={d.k} style={{ flex: d.flex }}><b>{d.name}</b></span>)}
             </div>
             <ul className="legend">
-              {DAY.map((d) => <li key={d.k}><i className={d.k} /><div><b>{d.name}</b><span>{d.meta}</span></div></li>)}
+              {DAY.map((d) => <li key={d.k} data-skill={d.k}><i /><div><b>{d.name}</b><span>{d.meta}</span></div></li>)}
             </ul>
-          </div>
-          <div className="grid">
-            {SKILLS.map((s) => (
-              <Link key={s.n} href={s.href} className="card skill">
-                <p className="label">Skill {s.n}</p>
-                <h3>{s.name}</h3>
-                <p>{s.d}</p>
-                <span className="more">Buka catatan {s.name} →</span>
-              </Link>
-            ))}
           </div>
         </section>
 
@@ -70,10 +88,10 @@ export default function Home() {
                 <table className="tbl compact">
                   <thead><tr><th>L · R · W · S</th><th>Rata-rata</th><th>Overall</th></tr></thead>
                   <tbody>
-                    <tr><td>7.0 · 6.5 · 6.0 · 6.5</td><td>6.50</td><td><b>6.5</b></td></tr>
-                    <tr><td>7.0 · 6.5 · 6.0 · 6.0</td><td>6.375</td><td><b>6.5</b></td></tr>
-                    <tr><td>7.0 · 7.0 · 6.5 · 6.5</td><td>6.75</td><td><b>7.0</b></td></tr>
-                    <tr><td>6.5 · 6.0 · 6.0 · 6.0</td><td>6.125</td><td><b>6.0</b></td></tr>
+                    <tr><td>7.0 · 6.5 · 6.0 · 6.5</td><td>6.50</td><td><b className="pillnum">6.5</b></td></tr>
+                    <tr><td>7.0 · 6.5 · 6.0 · 6.0</td><td>6.375</td><td><b className="pillnum">6.5</b></td></tr>
+                    <tr><td>7.0 · 7.0 · 6.5 · 6.5</td><td>6.75</td><td><b className="pillnum">7.0</b></td></tr>
+                    <tr><td>6.5 · 6.0 · 6.0 · 6.0</td><td>6.125</td><td><b className="pillnum">6.0</b></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -98,15 +116,15 @@ export default function Home() {
 
         <section className="stack">
           <h2 className="h-sec">Lima aturan yang sering menyelamatkan skor</h2>
-          <ol className="rules">
+          <div className="rules">
             {RULES.map((r, i) => (
-              <li key={r[0]}><span className="rule-n">{String(i + 1).padStart(2, '0')}</span><div><h3>{r[0]}</h3><p>{r[1]}</p></div></li>
+              <div className="rule" key={r[0]}><span className="rule-n">{i + 1}</span><h3>{r[0]}</h3><p>{r[1]}</p></div>
             ))}
-          </ol>
+          </div>
         </section>
 
         <p className="foot">Format di atas adalah yang umum berlaku. Sebelum mendaftar, cek ielts.org atau penyelenggara tes untuk detail terbaru.</p>
       </div>
-    </>
+    </div>
   );
 }
