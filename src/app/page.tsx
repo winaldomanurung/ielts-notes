@@ -39,12 +39,27 @@ export default function Home() {
             <Link href="/writing/task-2" className="btn big ghost">Buka Task 2</Link>
           </div>
         </div>
-        <div className="hero-art" aria-hidden>
-          <span className="sticker s-writing">✎ Writing</span>
-          <span className="sticker s-speaking">❝ Speaking</span>
-          <span className="sticker s-reading">◫ Reading</span>
-          <span className="sticker s-listening">♫ Listening</span>
-          <span className="band-badge"><small>band</small>0–9</span>
+        <div className="deck" role="list" aria-label="Pintasan per skill">
+          <Link href="/writing" className="dcard" data-skill="writing" role="listitem">
+            <span className="dcard-top"><i aria-hidden>✎</i>Writing<em>Task 1</em></span>
+            <p className="dcard-body">Overall, <span className="slot">main trend A</span>, whereas <span className="slot">main trend B</span>.</p>
+            <span className="dcard-foot">≥150 + ≥250 kata</span>
+          </Link>
+          <Link href="/speaking/part-2" className="dcard" data-skill="speaking" role="listitem">
+            <span className="dcard-top"><i aria-hidden>❝</i>Speaking<em>Part 2</em></span>
+            <p className="dcard-body">Describe a skill you learned that you find useful.</p>
+            <span className="dcard-foot"><b>1:00</b> siap · <b>2:00</b> bicara</span>
+          </Link>
+          <Link href="/reading/latihan" className="dcard" data-skill="reading" role="listitem">
+            <span className="dcard-top"><i aria-hidden>◫</i>Reading<em>Latihan</em></span>
+            <p className="dcard-body dcard-chips"><span>True</span><span>False</span><span>Not Given</span></p>
+            <span className="dcard-foot">3 teks · 40 soal · 60 mnt</span>
+          </Link>
+          <Link href="/listening/latihan" className="dcard" data-skill="listening" role="listitem">
+            <span className="dcard-top"><i aria-hidden>♫</i>Listening<em>Bagian 1</em></span>
+            <p className="dcard-body">Actually, it starts at <span className="slot">two thirty</span>.</p>
+            <span className="dcard-foot">Audio diputar sekali</span>
+          </Link>
         </div>
       </header>
 

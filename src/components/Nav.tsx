@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { SECTIONS, sectionFor, type Skill } from '@/lib/nav';
+import { LogoMark } from './Logo';
 
 export function SiteNav() {
   const path = usePathname();
@@ -32,7 +33,7 @@ export function SiteNav() {
   useEffect(() => {
     document.body.classList.toggle('locked', open);
     if (!open) return;
-    panel.current?.querySelector<HTMLElement>('.dsec.on .dlink')?.focus({ preventScroll: true });
+    panel.current?.querySelector<HTMLElement>('.close')?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -43,12 +44,12 @@ export function SiteNav() {
       <header className={'topbar' + (scrolled ? ' scrolled' : '')}>
         <div className="wrap topbar-in">
           <Link href="/" className="brand" aria-label="Catatan IELTS, ke Ringkasan">
-            <span className="brand-mark" aria-hidden>ie</span>
+            <LogoMark />
             <span className="brand-name">catatan<b>IELTS</b></span>
           </Link>
           {cur.key !== 'home' && <span className="crumb"><i aria-hidden>{cur.icon}</i>{cur.label}</span>}
-          <button type="button" className={'burger' + (open ? ' is-open' : '')} aria-expanded={open} aria-controls="menu"
-            aria-label={open ? 'Tutup menu' : 'Buka menu'} onClick={() => setOpen(!open)}>
+          <button type="button" className="burger" aria-expanded={open} aria-controls="menu"
+            aria-label="Buka menu" onClick={() => setOpen(true)}>
             <span /><span /><span />
           </button>
         </div>
@@ -56,7 +57,12 @@ export function SiteNav() {
 
       <div className={'scrim' + (open ? ' show' : '')} onClick={() => setOpen(false)} aria-hidden />
       <div id="menu" ref={panel} className={'drawer' + (open ? ' show' : '')} role="dialog" aria-modal="true" aria-label="Menu" inert={!open}>
-        <p className="drawer-hi">Mau belajar apa hari ini?</p>
+        <div className="drawer-head">
+          <p className="drawer-hi">Mau belajar apa hari ini?</p>
+          <button type="button" className="close" aria-label="Tutup menu" onClick={() => setOpen(false)}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+          </button>
+        </div>
         <nav className="drawer-list" aria-label="Bagian catatan">
           {SECTIONS.map((s) => {
             const active = s.key === cur.key;
